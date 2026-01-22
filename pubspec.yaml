@@ -1,0 +1,68 @@
+name: reader_narrator_android
+description: Leitor de PDF/DOCX com OCR (câmera + PDF escaneado) e narração TTS (Android).
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # File handling
+  file_picker: ^8.0.0
+  archive: ^3.6.1
+  xml: ^6.5.0
+  path_provider: ^2.1.4
+
+  # Document processing
+  syncfusion_flutter_pdf: ^28.2.4
+  pdf_render: ^1.4.12
+
+  # OCR and Camera
+  image_picker: ^1.1.2
+  google_mlkit_text_recognition: ^0.14.0
+
+  # Text-to-Speech
+  flutter_tts: ^4.0.2
+
+  # Translation
+  translator: ^1.0.0
+
+  # State management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Storage
+  shared_preferences: ^2.2.3
+
+  # Utilities
+  logger: ^2.0.2+1
+  intl: any
+  uuid: ^4.3.3
+  freezed_annotation: ^2.4.1
+  json_annotation: ^4.8.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  
+  # Linting and analysis
+  flutter_lints: ^4.0.0
+  very_good_analysis: ^5.1.0
+
+  # Code generation
+  build_runner: ^2.4.8
+  riverpod_generator: ^2.4.0
+  freezed: ^2.4.7
+  json_serializable: ^6.7.1
+
+  # Testing
+  mockito: ^5.4.4
+
+flutter:
+  uses-material-design: true
+  generate: true
