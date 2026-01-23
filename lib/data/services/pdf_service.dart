@@ -58,7 +58,6 @@ class PdfService {
       final pageImage = await page.render(
         width: (page.width * AppConstants.pdfRenderScale).toInt(),
         height: (page.height * AppConstants.pdfRenderScale).toInt(),
-        format: pdf_render.PdfPageImageFormat.png,
       );
       
       await page.close();
