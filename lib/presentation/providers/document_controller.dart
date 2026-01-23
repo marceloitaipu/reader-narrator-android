@@ -117,7 +117,7 @@ class DocumentController extends _$DocumentController {
       currentSpeakingChunk: 0,
     );
 
-    await notifier._persistSession();
+    await notifier.persistSession();
   }
 
   /// Capture photo and perform OCR
@@ -195,7 +195,7 @@ class DocumentController extends _$DocumentController {
       currentSession: updatedSession,
     );
 
-    await notifier._persistSession();
+    await notifier.persistSession();
   }
 
   /// Run OCR on PDF
@@ -303,7 +303,7 @@ class DocumentController extends _$DocumentController {
         isOcrRunning: false,
       );
 
-      await notifier._persistSession();
+      await notifier.persistSession();
 
       if (pages.isEmpty) {
         notifier.setErrorMessage('OCR concluído, mas não gerou páginas.');
@@ -354,7 +354,7 @@ class DocumentController extends _$DocumentController {
       currentSession: updatedSession,
     );
 
-    await notifier._persistSession();
+    await notifier.persistSession();
   }
 
   /// Translate text if translation is enabled
@@ -404,7 +404,7 @@ class DocumentController extends _$DocumentController {
       currentSession: updatedSession,
     );
 
-    await notifier._persistSession();
+    await notifier.persistSession();
     notifier.setSuccessMessage('Ponto de retomada movido para Página ${pageIndex + 1}.');
   }
 }

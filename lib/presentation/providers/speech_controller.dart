@@ -52,7 +52,7 @@ class SpeechController extends _$SpeechController {
         currentSpeakingChunk: ci,
       );
       
-      await notifier._persistSession();
+      await notifier.persistSession();
 
       // Speak chunk
       await ttsService.speak(chunks[ci]);

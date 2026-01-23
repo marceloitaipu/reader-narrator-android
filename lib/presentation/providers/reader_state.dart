@@ -122,7 +122,7 @@ class ReaderNotifier extends _$ReaderNotifier {
   }
 
   /// Save current session to history
-  Future<void> _persistSession() async {
+  Future<void> persistSession() async {
     final session = state.currentSession;
     if (session == null || !session.hasContent) return;
 

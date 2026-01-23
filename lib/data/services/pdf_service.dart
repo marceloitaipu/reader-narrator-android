@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 import 'package:pdf_render/pdf_render.dart' as pdf_render;
 import 'package:syncfusion_flutter_pdf/pdf.dart' as sf_pdf;
 import '../../core/constants/app_constants.dart';
@@ -62,7 +63,9 @@ class PdfService {
       
       await pdf.dispose();
       
-      final imageBytes = await pageImage.createImageIfNotAvailable();
+      final image = await pageImage.createImageIfNotAvailable();
+      final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+      final imageBytes = byteData!.buffer.asUint8List();
       
       appLogger.i('Successfully rendered PDF page $pageNumber');
       return Result.success(imageBytes);
