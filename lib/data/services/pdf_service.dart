@@ -60,11 +60,12 @@ class PdfService {
         height: (page.height * AppConstants.pdfRenderScale).toInt(),
       );
       
-      final bytes = await pageImage.createImageData();
       await pdf.dispose();
       
+      final imageBytes = await pageImage.createImageIfNotAvailable();
+      
       appLogger.i('Successfully rendered PDF page $pageNumber');
-      return Result.success(bytes);
+      return Result.success(imageBytes);
     } catch (e, stackTrace) {
       appLogger.e('Failed to render PDF page', error: e, stackTrace: stackTrace);
       return Result.failure(
