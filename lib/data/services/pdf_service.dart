@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:pdf_render/pdf_render.dart';
-import 'package:syncfusion_flutter_pdf/pdf.dart';
+import 'package:pdf_render/pdf_render.dart' as pdf_render;
+import 'package:syncfusion_flutter_pdf/pdf.dart' as sf_pdf;
 import '../../core/constants/app_constants.dart';
 import '../../core/errors/app_exception.dart';
 import '../../core/errors/result.dart';
@@ -15,8 +15,8 @@ class PdfService {
       appLogger.d('Extracting text from PDF: $path');
       
       final bytes = await File(path).readAsBytes();
-      final doc = PdfDocument(inputBytes: bytes);
-      final extractor = PdfTextExtractor(doc);
+      final doc = sf_pdf.PdfDocument(inputBytes: bytes);
+      final extractor = sf_pdf.PdfTextExtractor(doc);
       final text = extractor.extractText();
       doc.dispose();
       
@@ -34,7 +34,7 @@ class PdfService {
   /// Get page count of PDF
   Future<Result<int>> getPageCount(String path) async {
     try {
-      final pdf = await PdfDocument.openFile(path);
+      final pdf = await pdf_render.PdfDocument.openFile(path);
       final count = pdf.pageCount;
       await pdf.dispose();
       return Result.success(count);
@@ -52,13 +52,13 @@ class PdfService {
     try {
       appLogger.d('Rendering PDF page $pageNumber from: $path');
       
-      final pdf = await PdfDocument.openFile(path);
+      final pdf = await pdf_render.PdfDocument.openFile(path);
       final page = await pdf.getPage(pageNumber);
       
       final pageImage = await page.render(
         width: (page.width * AppConstants.pdfRenderScale).toInt(),
         height: (page.height * AppConstants.pdfRenderScale).toInt(),
-        format: PdfPageImageFormat.png,
+        format: pdf_render.PdfPageImageFormat.png,
       );
       
       await page.close();
