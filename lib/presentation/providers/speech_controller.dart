@@ -69,7 +69,7 @@ class SpeechController extends _$SpeechController {
       currentSession: updatedSession,
     );
     
-    await notifier._persistSession();
+    await notifier.persistSession();
   }
 
   /// Speak all pages

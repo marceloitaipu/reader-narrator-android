@@ -166,7 +166,7 @@ class ReaderNotifier extends _$ReaderNotifier {
     );
     
     state = state.copyWith(currentSession: updatedSession);
-    await _persistSession();
+    await persistSession();
   }
 
   /// Load session from history
