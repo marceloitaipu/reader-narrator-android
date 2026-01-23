@@ -40,10 +40,21 @@ class ReaderState with _$ReaderState {
 class ReaderNotifier extends _$ReaderNotifier {
   @override
   ReaderState build() {
-    _loadHistory();
-    _initializeTts();
-    _createNewSession();
-    return const ReaderState();
+    // Inicialização assíncrona deve ser feita fora do build
+    Future.microtask(() async {
+      await _loadHistory();
+      await _initializeTts();
+    });
+    
+    // Criar sessão vazia inicial
+    final session = DocSession(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      title: 'Sessão nova',
+      createdAt: DateTime.now(),
+      pages: [],
+    );
+    
+    return ReaderState(currentSession: session);
   }
 
   /// Initialize TTS
