@@ -32,11 +32,28 @@ jobs:
     - name: Create Android project files
       run: flutter create --platforms=android .
       
+    - name: Check generated files before build_runner
+      run: |
+        echo "Checking for generated files..."
+        find lib -name "*.g.dart" -o -name "*.freezed.dart" || echo "No generated files found yet"
+      
     - name: Run build_runner
-      run: dart run build_runner build --delete-conflicting-outputs
+      run: |
+        echo "Running build_runner..."
+        dart run build_runner build --delete-conflicting-outputs --verbose
+      
+    - name: Check generated files after build_runner
+      run: |
+        echo "Generated files after build_runner:"
+        find lib -name "*.g.dart" -o -name "*.freezed.dart" || echo "ERROR: No generated files!"
+        
+    - name: List lib structure
+      run: |
+        echo "Lib folder structure:"
+        ls -R lib/
       
     - name: Build APK
-      run: flutter build apk --release --no-tree-shake-icons
+      run: flutter build apk --release --no-tree-shake-icons --verbose
       
     - name: Upload APK
       uses: actions/upload-artifact@v3
