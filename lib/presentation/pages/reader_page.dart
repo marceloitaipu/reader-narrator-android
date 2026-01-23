@@ -135,7 +135,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage> with SingleTickerProvid
         ),
         actions: [
           IconButton(
-            tooltip: 'Hist├│rico',
+            tooltip: 'Histórico',
             onPressed: () => _showHistorySheet(context),
             icon: Container(
               padding: const EdgeInsets.all(8),
@@ -147,7 +147,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage> with SingleTickerProvid
             ),
           ),
           IconButton(
-            tooltip: 'Nova sess├úo',
+            tooltip: 'Nova sessão',
             onPressed: () {
               ref.read(readerNotifierProvider.notifier).createNewSession();
               _searchController.clear();
@@ -168,7 +168,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage> with SingleTickerProvid
       body: LoadingOverlay(
         isLoading: state.isLoading,
         message: state.isOcrRunning
-            ? 'OCR do PDF: p├ígina ${state.ocrCurrentPage} de ${state.ocrTotalPages}'
+            ? 'OCR do PDF: página ${state.ocrCurrentPage} de ${state.ocrTotalPages}'
             : null,
         child: SafeArea(
           child: FadeTransition(
@@ -185,8 +185,8 @@ class _ReaderPageState extends ConsumerState<ReaderPage> with SingleTickerProvid
                   // Session title
                   TextField(
                     decoration: InputDecoration(
-                      labelText: 'T├¡tulo da sess├úo',
-                      hintText: 'Digite um t├¡tulo para identificar esta sess├úo',
+                      labelText: 'Título da sessão',
+                      hintText: 'Digite um título para identificar esta sessão',
                       prefixIcon: const Icon(Icons.title_rounded),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -218,8 +218,8 @@ class _ReaderPageState extends ConsumerState<ReaderPage> with SingleTickerProvid
                     ),
                     child: SwitchListTile(
                       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                      title: const Text('Anexar p├íginas fotografadas ao texto atual'),
-                      subtitle: const Text('Novas capturas ser├úo adicionadas ao documento'),
+                      title: const Text('Anexar páginas fotografadas ao texto atual'),
+                      subtitle: const Text('Novas capturas serão adicionadas ao documento'),
                       value: state.appendCapturedText,
                       onChanged: (v) => ref
                           .read(readerNotifierProvider.notifier)
@@ -407,7 +407,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage> with SingleTickerProvid
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'A├º├Áes',
+          'Ações',
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
@@ -558,7 +558,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage> with SingleTickerProvid
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Controles de Narra├º├úo',
+          'Controles de Narração',
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
@@ -577,7 +577,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage> with SingleTickerProvid
                       .read(speechControllerProvider.notifier)
                       .speakAll(resume: false),
               icon: Icons.play_arrow_rounded,
-              label: 'Narrar do In├¡cio',
+              label: 'Narrar do Início',
               gradient: AppTheme.successGradient,
             ),
             _buildGradientButton(
@@ -639,7 +639,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage> with SingleTickerProvid
             ),
             const SizedBox(height: 8),
             Text(
-              'Abra um arquivo PDF/DOCX ou use a c├ómera para come├ºar',
+              'Abra um arquivo PDF/DOCX ou use a câmera para começar',
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: Theme.of(context).colorScheme.onBackground.withOpacity(0.6),
@@ -690,14 +690,14 @@ class _ReaderPageState extends ConsumerState<ReaderPage> with SingleTickerProvid
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'P├íginas (${visibleIndices.length}/${state.pageCount})',
+                        'Páginas (${visibleIndices.length}/${state.pageCount})',
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       Text(
-                        'Retomar: p├íg ${state.currentSession!.lastPageIndex + 1}, bloco ${state.currentSession!.lastChunkIndex + 1}',
+                        'Retomar: pág ${state.currentSession!.lastPageIndex + 1}, bloco ${state.currentSession!.lastChunkIndex + 1}',
                         style: TextStyle(
                           fontSize: 12,
                           color: AppTheme.accentColor,
