@@ -43,12 +43,12 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Generated files
-*.g.dart
-*.freezed.dart
-*.gr.dart
-*.config.dart
-*.mocks.dart
+# Generated files - COMMENTED OUT to commit them for CI
+# *.g.dart
+# *.freezed.dart
+# *.gr.dart
+# *.config.dart
+# *.mocks.dart
 
 # Test coverage
 coverage/
